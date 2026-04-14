@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>参拝！西神社</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Zen+Antique&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #c0392b;
+    --deep-red: #8b1a1a;
+    --gold: #d4a017;
+    --light-gold: #f5d060;
+    --cream: #fef9ef;
+    --dark: #1a0a00;
+    --wood: #8b4513;
+    --sakura: #ffb7c5;
+    --paper: #fdf6e3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Serif JP', serif;
+    background: #0d0500;
+    color: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== BACKGROUND ===== */
+  #bg {
+    position: fixed; inset: 0; z-index: 0;
+    background: linear-gradient(180deg, #0a0200 0%, #1a0800 40%, #2a0f00 100%);
+  }
+  .stars { position: absolute; inset: 0; overflow: hidden; }
+  .star {
+    position: absolute; border-radius: 50%;
+    background: white; animation: twinkle var(--d,3s) ease-in-out infinite;
+    animation-delay: var(--dl,0s);
+  }
+  @keyframes twinkle {
+    0%,100% { opacity: .2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.4); }
+  }
+
+  /* Mount Fuji silhouette */
+  .fuji {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 260px;
+    background: linear-gradient(180deg, #1e0a00 0%, #2d1500 100%);
+    clip-path: polygon(5% 100%, 50% 5%, 95% 100%);
+    opacity: .6;
+  }
+  .fuji-snow {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 260px;
+    background: white;
+    clip-path: polygon(42% 20%, 50% 5%, 58% 20%, 55% 22%, 50% 10%, 45% 22%);
+    opacity: .7;
+  }
+
+  /* Ground */
+  .ground {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 160px;
+    background: linear-gradient(180deg, #1a0a00 0%, #0d0500 100%);
+  }
+  .path {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 240px; height: 160px;
+    background: linear-gradient(180deg, #8b7355 0%, #6b5535 100%);
+    clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+  }
+
+  /* ===== TORII ===== */
+  .torii-wrap {
+    position: absolute; top: 60px; left: 50%; transform: translateX(-50%);
+    width: 420px; height: 300px;
+  }
+  .torii-top {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 420px; height: 24px;
+    background: var(--red);
+    border-radius: 6px 6px 0 0;
+    box-shadow: 0 4px 20px rgba(192,57,43,.8);
+  }
+  .torii-top::before {
+    content: '';
+    position: absolute; top: -14px; left: -10px; right: -10px; height: 18px;
+    background: var(--deep-red);
+    border-radius: 8px;
+    box-shadow: 0 -4px 30px rgba(192,57,43,.6);
+  }
+  .torii-top::after {
+    content: '';
+    position: absolute; top: 28px; left: 20px; right: 20px; height: 14px;
+    background: var(--red);
+    border-radius: 4px;
+  }
+  .torii-pillar {
+    position: absolute; bottom: 0; width: 28px;
+    background: linear-gradient(90deg, var(--deep-red) 0%, var(--red) 40%, var(--deep-red) 100%);
+    border-radius: 4px;
+    box-shadow: 0 0 20px rgba(192,57,43,.5);
+  }
+  .torii-pillar.left { left: 40px; height: 260px; }
+  .torii-pillar.right { right: 40px; height: 260px; }
+
+  /* Lanterns */
+  .lantern {
+    position: absolute; top: 24px; width: 22px; height: 36px;
+    background: linear-gradient(90deg, #b8860b, var(--light-gold), #b8860b);
+    border-radius: 50% 50% 40% 40% / 40% 40% 60% 60%;
+    box-shadow: 0 0 20px rgba(255,200,0,.8), 0 0 40px rgba(255,200,0,.4);
+    animation: lanternGlow 2s ease-in-out infinite;
+  }
+  .lantern.left { left: 48px; }
+  .lantern.right { right: 48px; }
+  .lantern::before {
+    content: ''; position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+    width: 4px; height: 8px; background: #333;
+  }
+  .lantern::after {
+    content: ''; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%);
+    width: 2px; height: 8px; background: #d4a017;
+  }
+  @keyframes lanternGlow {
+    0%,100% { box-shadow: 0 0 15px rgba(255,200,0,.6), 0 0 30px rgba(255,200,0,.3); }
+    50% { box-shadow: 0 0 30px rgba(255,200,0,1), 0 0 60px rgba(255,200,0,.6); }
+  }
+
+  /* ===== SHRINE BUILDING ===== */
+  .shrine {
+    position: absolute; bottom: 145px; left: 50%; transform: translateX(-50%);
+    width: 380px;
+  }
+  .shrine-roof {
+    width: 100%; height: 90px;
+    background: linear-gradient(180deg, #2c1810 0%, #3d2015 100%);
+    clip-path: polygon(0% 100%, 50% 0%, 100% 100%);
+    filter: drop-shadow(0 -4px 10px rgba(0,0,0,.5));
+  }
+  .shrine-roof::after {
+    content: '';
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 20px; height: 20px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--gold);
+  }
+  .shrine-body {
+    width: 100%; height: 100px; margin-top: -2px;
+    background: linear-gradient(180deg, #5c3310 0%, #4a2a0e 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .shrine-door {
+    width: 70px; height: 80px;
+    background: linear-gradient(180deg, #2a1500 0%, #1a0d00 100%);
+    border: 3px solid var(--gold);
+    border-radius: 4px 4px 0 0;
+    position: absolute; bottom: 0;
+  }
+  .shrine-pillar-s {
+    position: absolute; width: 18px; height: 100%;
+    background: linear-gradient(90deg, #3a2010, #6b3a15, #3a2010);
+    top: 0;
+  }
+  .shrine-pillar-s.l { left: 30px; }
+  .shrine-pillar-s.r { right: 30px; }
+
+  /* ===== MIKO CHARACTERS ===== */
+  .miko {
+    position: absolute; bottom: 145px;
+    display: flex; flex-direction: column; align-items: center;
+    animation: mikoFloat 3s ease-in-out infinite;
+  }
+  .miko.left { right: calc(50% + 80px); }
+  .miko.right { left: calc(50% + 80px); animation-delay: .5s; }
+
+  @keyframes mikoFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .miko-head {
+    width: 52px; height: 52px; position: relative;
+  }
+  /* Face */
+  .miko-face {
+    width: 50px; height: 52px;
+    background: radial-gradient(ellipse at 50% 40%, #ffe8d6 60%, #ffd5b8 100%);
+    border-radius: 50% 50% 45% 45%;
+    position: relative; overflow: visible;
+  }
+  /* Hair */
+  .miko-hair {
+    position: absolute; top: -8px; left: -4px; right: -4px;
+    height: 32px;
+    background: #1a0a00;
+    border-radius: 50% 50% 20% 20%;
+    z-index: 1;
+  }
+  .miko-hair::after {
+    content: '';
+    position: absolute; top: 20px; left: -6px; right: -6px; height: 16px;
+    background: #1a0a00;
+    border-radius: 0 0 30% 30%;
+  }
+  .miko-hair.gold {
+    background: linear-gradient(135deg, #e8c84a 0%, #f5d060 40%, #c9a227 100%);
+  }
+  .miko-hair.gold::after {
+    background: linear-gradient(135deg, #d4a017 0%, #e8c84a 50%, #b8860b 100%);
+  }
+  /* Eyes */
+  .miko-eye {
+    position: absolute; top: 22px; width: 7px; height: 7px;
+    background: #1a0a00; border-radius: 50%;
+    animation: blink 4s infinite;
+  }
+  .miko-eye.l { left: 11px; }
+  .miko-eye.r { right: 11px; }
+  .miko-eye::after {
+    content: ''; position: absolute; top: 1px; left: 1px;
+    width: 3px; height: 3px; background: white; border-radius: 50%;
+  }
+  @keyframes blink {
+    0%,95%,100% { transform: scaleY(1); }
+    97% { transform: scaleY(.05); }
+  }
+  /* Blush */
+  .miko-blush {
+    position: absolute; top: 26px; width: 10px; height: 5px;
+    background: rgba(255,150,120,.5); border-radius: 50%;
+  }
+  .miko-blush.l { left: 4px; }
+  .miko-blush.r { right: 4px; }
+  /* Mouth */
+  .miko-mouth {
+    position: absolute; top: 34px; left: 50%; transform: translateX(-50%);
+    width: 12px; height: 5px;
+    border-bottom: 2px solid #cc6666;
+    border-radius: 0 0 50% 50%;
+  }
+  /* Kanzashi */
+  .kanzashi {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    z-index: 2;
+  }
+  .kanzashi-stick {
+    width: 3px; height: 20px; background: var(--gold);
+    margin: 0 auto;
+  }
+  .kanzashi-flower {
+    width: 14px; height: 14px; background: var(--sakura);
+    border-radius: 50%; position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    box-shadow: 0 0 6px rgba(255,183,197,.8);
+  }
+  .kanzashi-flower::before, .kanzashi-flower::after {
+    content: ''; position: absolute;
+    width: 7px; height: 7px; background: var(--sakura);
+    border-radius: 50%;
+  }
+  .kanzashi-flower::before { top: -5px; left: 50%; transform: translateX(-50%); }
+  .kanzashi-flower::after { bottom: -5px; left: 50%; transform: translateX(-50%); }
+
+  /* Body */
+  .miko-body {
+    width: 58px;
+    display: flex; flex-direction: column; align-items: center;
+    margin-top: -2px;
+  }
+  /* Haori (white top) */
+  .haori {
+    width: 58px; height: 60px;
+    background: linear-gradient(180deg, #fff 0%, #f0f0f0 100%);
+    clip-path: polygon(15% 0%, 85% 0%, 95% 100%, 5% 100%);
+    position: relative;
+  }
+  .haori::before {
+    content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 8px; height: 40px;
+    background: linear-gradient(180deg, #ddd 0%, #ccc 100%);
+  }
+  /* Hakama (red skirt) */
+  .hakama {
+    width: 64px; height: 72px;
+    background: linear-gradient(180deg, var(--red) 0%, var(--deep-red) 100%);
+    clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
+    margin-top: -2px;
+  }
+  /* Sleeves */
+  .sleeve {
+    position: absolute; width: 20px; height: 38px;
+    background: linear-gradient(180deg, #fff 0%, #f0f0f0 100%);
+    border-radius: 4px;
+    top: 5px;
+  }
+  .sleeve.l { left: -14px; transform: rotate(12deg); }
+  .sleeve.r { right: -14px; transform: rotate(-12deg); }
+  /* Hands */
+  .hand {
+    position: absolute; width: 12px; height: 12px;
+    background: #ffe8d6; border-radius: 50%;
+    bottom: -4px;
+  }
+  .sleeve.l .hand { right: -2px; }
+  .sleeve.r .hand { left: -2px; }
+
+  /* Miko speech bubble */
+  .speech {
+    position: absolute; top: -40px;
+    background: white; color: #333;
+    font-size: 14px; padding: 6px 12px;
+    border-radius: 10px; white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,.3);
+    animation: speechPop 3s ease-in-out infinite;
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 700;
+  }
+  .miko.left .speech { right: 0; }
+  .miko.right .speech { left: 0; }
+  .speech::after {
+    content: '';
+    position: absolute; bottom: -6px;
+    border: 6px solid transparent;
+    border-top-color: white;
+  }
+  .miko.left .speech::after { right: 10px; }
+  .miko.right .speech::after { left: 10px; }
+  @keyframes speechPop {
+    0%,100% { opacity: .9; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  #app {
+    position: relative; z-index: 10;
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 20px 20px 200px;
+  }
+
+  .title-wrap {
+    text-align: center; margin-top: 20px; margin-bottom: 20px;
+  }
+  .title-en {
+    font-size: 11px; letter-spacing: 8px; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 6px;
+  }
+  .title-jp {
+    font-family: 'Zen Antique', serif;
+    font-size: 42px; font-weight: 400;
+    color: var(--cream);
+    text-shadow: 0 0 30px rgba(212,160,23,.6), 0 2px 4px rgba(0,0,0,.8);
+    letter-spacing: 8px;
+    line-height: 1;
+  }
+  .title-sub {
+    font-size: 12px; letter-spacing: 4px; color: var(--gold);
+    margin-top: 6px; opacity: .8;
+  }
+
+  /* Coin counter */
+  .coin-bar {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(0,0,0,.5); border: 1px solid var(--gold);
+    padding: 6px 16px; border-radius: 20px;
+    margin-bottom: 16px; font-size: 13px; color: var(--light-gold);
+  }
+  .coin-icon { font-size: 18px; }
+
+  /* Scene */
+  .scene {
+    position: relative; width: 600px; max-width: 100%;
+    height: 420px; margin: 0 auto;
+  }
+
+  /* ===== SANPAI BUTTON ===== */
+  .btn-sanpai {
+    position: absolute; left: 50%; bottom: 20px;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    cursor: pointer; border: none; background: none;
+    animation: btnPulse 2.5s ease-in-out infinite;
+  }
+  @keyframes btnPulse {
+    0%,100% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.05); }
+  }
+  .btn-sanpai .btn-inner {
+    width: 120px; height: 120px;
+    background: radial-gradient(ellipse at 40% 35%, #e84040 0%, var(--red) 50%, var(--deep-red) 100%);
+    border-radius: 50%;
+    border: 4px solid var(--gold);
+    box-shadow:
+      0 0 0 8px rgba(212,160,23,.2),
+      0 0 30px rgba(192,57,43,.8),
+      0 8px 20px rgba(0,0,0,.6),
+      inset 0 -4px 12px rgba(0,0,0,.4);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 2px;
+    transition: all .15s;
+  }
+  .btn-sanpai:hover .btn-inner {
+    box-shadow: 0 0 0 8px rgba(212,160,23,.4), 0 0 60px rgba(192,57,43,1), 0 8px 20px rgba(0,0,0,.6), inset 0 -4px 12px rgba(0,0,0,.4);
+  }
+  .btn-sanpai:active .btn-inner {
+    transform: scale(.95);
+    box-shadow: 0 0 0 4px rgba(212,160,23,.3), 0 0 20px rgba(192,57,43,.5), 0 2px 8px rgba(0,0,0,.6), inset 0 4px 12px rgba(0,0,0,.4);
+  }
+  .btn-text {
+    font-family: 'Zen Antique', serif;
+    font-size: 28px; color: white;
+    text-shadow: 0 2px 6px rgba(0,0,0,.6);
+    letter-spacing: 4px;
+  }
+  .btn-sub {
+    font-size: 9px; color: rgba(255,255,255,.7);
+    letter-spacing: 3px;
+  }
+  .btn-label {
+    font-size: 11px; color: var(--gold); letter-spacing: 2px;
+    opacity: .8;
+  }
+
+  /* ===== GACHA OVERLAY ===== */
+  #gacha-overlay {
+    position: fixed; inset: 0; z-index: 100;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0);
+    transition: background .3s;
+  }
+  #gacha-overlay.active { display: flex; }
+
+  /* Phase 1: Flash burst */
+  .flash-burst {
+    position: fixed; inset: 0;
+    background: white; opacity: 0;
+    pointer-events: none; z-index: 200;
+    transition: opacity .1s;
+  }
+
+  /* Spinning roulette */
+  .roulette-wrap {
+    position: relative; width: 320px; height: 320px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .roulette-ring {
+    position: absolute; inset: 0; border-radius: 50%;
+    border: 6px solid transparent;
+    background: conic-gradient(var(--gold), var(--red), var(--gold), #fff, var(--gold)) border-box;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .roulette-ring2 {
+    position: absolute; inset: 12px; border-radius: 50%;
+    border: 3px solid rgba(212,160,23,.4);
+    animation: spin 1.2s linear infinite reverse;
+  }
+  .roulette-center {
+    width: 200px; height: 200px; border-radius: 50%;
+    background: radial-gradient(ellipse at 40% 35%, #330000, #1a0000);
+    border: 3px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 6px;
+    position: relative; z-index: 2;
+    box-shadow: 0 0 40px rgba(192,57,43,.6), inset 0 0 30px rgba(0,0,0,.5);
+  }
+  .roulette-kanji {
+    font-family: 'Zen Antique', serif;
+    font-size: 52px; color: var(--light-gold);
+    text-shadow: 0 0 20px var(--gold);
+    animation: kanjiSpin .4s linear infinite;
+  }
+  @keyframes kanjiSpin {
+    0% { content: '大'; opacity: 1; }
+  }
+  .roulette-sub { font-size: 12px; color: rgba(255,255,255,.6); letter-spacing: 4px; }
+
+  /* Particles */
+  .particle {
+    position: fixed; pointer-events: none; z-index: 150;
+    border-radius: 50%; animation: particleFly var(--dur) ease-out forwards;
+  }
+  @keyframes particleFly {
+    0% { transform: translate(0,0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+  }
+
+  /* ===== RESULT CARD ===== */
+  #result-wrap {
+    display: none; align-items: center; justify-content: center;
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(0,0,0,.85);
+  }
+  #result-wrap.show { display: flex; }
+
+  .result-card {
+    width: 340px;
+    background: linear-gradient(160deg, var(--paper) 0%, #f5ecd0 100%);
+    border: 1px solid #c8a96e;
+    border-radius: 12px;
+    padding: 28px 24px;
+    position: relative;
+    animation: cardReveal .6s cubic-bezier(.34,1.56,.64,1) forwards;
+    box-shadow: 0 20px 60px rgba(0,0,0,.7), 0 0 0 4px rgba(212,160,23,.3);
+    color: #2a1500;
+    text-align: center;
+    overflow: hidden;
+  }
+  @keyframes cardReveal {
+    from { transform: scale(.5) rotate(-10deg); opacity: 0; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .card-watermark {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    pointer-events: none; opacity: .04;
+    font-family: 'Zen Antique', serif; font-size: 160px; color: #8b4513;
+    user-select: none;
+  }
+
+  .rarity-banner {
+    display: inline-block;
+    padding: 4px 20px; border-radius: 20px;
+    font-size: 13px; font-weight: 700; letter-spacing: 3px;
+    margin-bottom: 14px;
+    position: relative; z-index: 1;
+  }
+  .rarity-ssr { background: linear-gradient(90deg, #b8860b, #ffd700, #b8860b); color: #1a0a00; animation: rainbowSSR 2s linear infinite; }
+  @keyframes rainbowSSR {
+    0% { filter: hue-rotate(0deg) brightness(1.1); }
+    100% { filter: hue-rotate(30deg) brightness(1.2); }
+  }
+  .rarity-sr { background: linear-gradient(90deg, #9b59b6, #e056fd); color: white; }
+  .rarity-r { background: linear-gradient(90deg, #2980b9, #6dd5fa); color: white; }
+  .rarity-n { background: linear-gradient(90deg, #636e72, #b2bec3); color: white; }
+
+  .omikuji-title-jp {
+    font-family: 'Zen Antique', serif;
+    font-size: 11px; letter-spacing: 4px; color: #8b6914;
+    margin-bottom: 4px;
+  }
+  .omikuji-result {
+    font-family: 'Zen Antique', serif;
+    font-size: 46px; font-weight: 400;
+    color: var(--deep-red); line-height: 1;
+    margin-bottom: 4px;
+    text-shadow: 2px 2px 0 rgba(139,26,26,.2);
+    position: relative; z-index: 1;
+  }
+  .omikuji-result.good { color: var(--wood); }
+  .omikuji-result.great { color: var(--deep-red); }
+  .omikuji-result.best { color: #8b1a1a; }
+  .omikuji-result.bad { color: #4a4a6a; }
+
+  .divider-ornament {
+    display: flex; align-items: center; gap: 8px;
+    margin: 14px 0;
+    color: #c8a96e; font-size: 12px;
+  }
+  .divider-ornament::before, .divider-ornament::after {
+    content: ''; flex: 1; height: 1px; background: #c8a96e;
+  }
+
+  .advice-label {
+    font-size: 10px; letter-spacing: 4px; color: #8b6914;
+    margin-bottom: 6px;
+  }
+  .advice-text {
+    font-size: 15px; line-height: 1.8; color: #2a1500;
+    padding: 12px 14px;
+    background: rgba(139,101,20,.06);
+    border-radius: 6px;
+    border-left: 3px solid var(--gold);
+    text-align: left; position: relative; z-index: 1;
+  }
+
+  .result-id {
+    font-size: 9px; color: #bbb; margin-top: 12px; letter-spacing: 2px;
+  }
+
+  .btn-again {
+    margin-top: 20px;
+    display: flex; gap: 10px; justify-content: center;
+  }
+  .btn-again button {
+    padding: 10px 24px; border-radius: 24px;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 13px; cursor: pointer; border: none;
+    transition: all .2s; letter-spacing: 2px;
+  }
+  .btn-again .btn-close {
+    background: rgba(0,0,0,.1); color: #666;
+    border: 1px solid #ccc;
+  }
+  .btn-again .btn-retry {
+    background: linear-gradient(135deg, var(--red), var(--deep-red));
+    color: white;
+    box-shadow: 0 4px 15px rgba(192,57,43,.4);
+  }
+  .btn-again button:hover { transform: translateY(-2px); }
+
+  /* Stars on result */
+  .result-stars { font-size: 18px; margin-bottom: 8px; letter-spacing: 4px; }
+
+  /* Count badge */
+  .count-badge {
+    position: fixed; top: 16px; right: 16px; z-index: 50;
+    background: rgba(0,0,0,.6); border: 1px solid var(--gold);
+    border-radius: 20px; padding: 6px 14px;
+    font-size: 12px; color: var(--light-gold);
+    letter-spacing: 1px;
+  }
+
+  /* Collection bar */
+  .collection-bar {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(0,0,0,.55); border: 1px solid rgba(212,160,23,.4);
+    border-radius: 16px; padding: 8px 18px;
+    margin-bottom: 14px; flex-wrap: wrap; justify-content: center;
+  }
+  .collection-label {
+    font-size: 11px; color: var(--gold); letter-spacing: 3px; white-space: nowrap;
+  }
+  .collection-progress {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .progress-track {
+    width: 160px; height: 8px;
+    background: rgba(255,255,255,.1); border-radius: 99px;
+    overflow: hidden; position: relative;
+  }
+  .progress-fill {
+    height: 100%; border-radius: 99px;
+    background: linear-gradient(90deg, var(--deep-red), var(--gold));
+    width: 0%; transition: width .6s cubic-bezier(.34,1.2,.64,1);
+    box-shadow: 0 0 8px rgba(212,160,23,.6);
+  }
+  .progress-text {
+    font-size: 13px; color: var(--light-gold); white-space: nowrap;
+    font-weight: 700; letter-spacing: 1px;
+  }
+  .progress-text span { color: rgba(255,255,255,.5); font-weight: 400; font-size: 11px; }
+  .rarity-breakdown {
+    display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+    width: 100%; margin-top: 4px; padding-top: 8px;
+    border-top: 1px solid rgba(212,160,23,.2);
+    font-size: 11px; letter-spacing: 1px;
+  }
+  .rb-ssr { color: #f5d060; text-shadow: 0 0 6px rgba(212,160,23,.6); }
+  .rb-sr  { color: #e056fd; }
+  .rb-r   { color: #6dd5fa; }
+  .rb-n   { color: #b2bec3; }
+  .rb-secret { color: #aaa; letter-spacing: 1px; }
+
+  .new-badge {
+    display: inline-block; background: #e84040; color: white;
+    font-size: 9px; padding: 2px 6px; border-radius: 8px;
+    letter-spacing: 1px; font-weight: 700;
+    animation: newPop .4s cubic-bezier(.34,1.56,.64,1) forwards;
+    opacity: 0;
+  }
+  @keyframes newPop {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  /* History dots */
+  .history-bar {
+    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 6px; z-index: 50; align-items: center;
+  }
+  .hist-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    transition: all .3s;
+  }
+  .hist-dot.ssr { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+  .hist-dot.sr { background: #e056fd; box-shadow: 0 0 6px #e056fd; }
+  .hist-dot.r { background: #6dd5fa; }
+  .hist-dot.n { background: #b2bec3; }
+
+  /* Sakura petals */
+  .petal {
+    position: fixed; pointer-events: none; z-index: 5;
+    width: 10px; height: 10px;
+    background: radial-gradient(ellipse, #ffb7c5 40%, transparent 100%);
+    border-radius: 50% 0 50% 0;
+    animation: petalFall var(--dur) linear infinite;
+    animation-delay: var(--dl);
+  }
+  @keyframes petalFall {
+    0% { transform: translate(0,-20px) rotate(0deg); opacity: .8; }
+    100% { transform: translate(var(--drift), 100vh) rotate(720deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background -->
+<div id="bg">
+  <div class="stars" id="stars"></div>
+  <div class="fuji"></div>
+  <div class="fuji-snow"></div>
+  <div class="ground"></div>
+  <div class="path"></div>
+</div>
+
+<!-- Sakura petals -->
+<div id="petals"></div>
+
+<!-- Flash for gacha -->
+<div class="flash-burst" id="flash"></div>
+
+<!-- Gacha spinning overlay -->
+<div id="gacha-overlay">
+  <div class="roulette-wrap">
+    <div class="roulette-ring"></div>
+    <div class="roulette-ring2"></div>
+    <div class="roulette-center">
+      <div class="roulette-kanji" id="roulette-kanji">御</div>
+      <div class="roulette-sub">お　み　く　じ</div>
+    </div>
+  </div>
+</div>
+
+<!-- Result -->
+<div id="result-wrap">
+  <div class="result-card" id="result-card">
+    <div class="card-watermark">御</div>
+    <div class="rarity-banner" id="result-rarity">SSR</div>
+    <div class="omikuji-title-jp">── 運　勢 ──</div>
+    <div class="omikuji-result" id="result-fortune">大吉</div>
+    <div class="result-stars" id="result-stars">★★★★★</div>
+    <div class="divider-ornament">◈ 神のお言葉 ◈</div>
+    <div class="advice-label">◆ 一言アドバイス ◆</div>
+    <div class="advice-text" id="result-advice">今日は最高の日です。</div>
+    <div class="result-id" id="result-id">No.001 / 108</div>
+    <div class="btn-again">
+      <button class="btn-close" onclick="closeResult()">閉じる</button>
+      <button class="btn-retry" onclick="closeResult(); setTimeout(doGacha,300)">もう一度！</button>
+    </div>
+  </div>
+</div>
+
+<!-- History -->
+<div class="history-bar" id="history-bar"></div>
+
+<!-- App -->
+<div id="app">
+  <div class="title-wrap">
+    <div class="title-en">NISHI JINJA</div>
+    <div class="title-jp">西　神　社</div>
+    <div class="title-sub">イベント限定参拝</div>
+  </div>
+
+  <!-- Collection progress -->
+  <div class="collection-bar">
+    <div class="collection-label">📜 おみくじ図鑑</div>
+    <div class="collection-progress">
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="progress-text" id="progress-text">0 <span>/ 108種</span></div>
+    </div>
+    <div id="new-badge-wrap"></div>
+    <div class="rarity-breakdown">
+      <span class="rb-ssr">✦SSR 15</span>
+      <span class="rb-sr">◆SR 20</span>
+      <span class="rb-r">◇R 40</span>
+      <span class="rb-n">N 33</span>
+      <span class="rb-secret">🔒シークレット 2</span>
+    </div>
+  </div>
+
+  <!-- Scene with shrine, torii, miko, button -->
+  <div class="scene">
+
+    <!-- Torii -->
+    <div class="torii-wrap">
+      <div class="torii-top">
+        <div class="lantern left"></div>
+        <div class="lantern right"></div>
+      </div>
+      <div class="torii-pillar left"></div>
+      <div class="torii-pillar right"></div>
+    </div>
+
+    <!-- Shrine -->
+    <div class="shrine">
+      <div class="shrine-roof"></div>
+      <div class="shrine-body">
+        <div class="shrine-pillar-s l"></div>
+        <div class="shrine-door"></div>
+        <div class="shrine-pillar-s r"></div>
+      </div>
+    </div>
+
+    <!-- Miko Left (ゆき) -->
+    <div class="miko left" id="miko-left">
+      <div class="speech" id="speech-left">お祓え！</div>
+      <div class="miko-head">
+        <div class="miko-face">
+          <div class="miko-hair"></div>
+          <div class="miko-eye l"></div>
+          <div class="miko-eye r"></div>
+          <div class="miko-blush l"></div>
+          <div class="miko-blush r"></div>
+          <div class="miko-mouth"></div>
+        </div>
+      </div>
+      <div class="miko-body">
+        <div class="haori" style="position:relative">
+          <div class="sleeve l"><div class="hand"></div></div>
+          <div class="sleeve r"><div class="hand"></div></div>
+        </div>
+        <div class="hakama"></div>
+      </div>
+    </div>
+
+    <!-- Miko Right (はな) -->
+    <div class="miko right" id="miko-right">
+      <div class="speech" id="speech-right">西神社！</div>
+      <div class="miko-head">
+        <div class="miko-face">
+          <div class="miko-hair gold"></div>
+          <div class="miko-eye l"></div>
+          <div class="miko-eye r"></div>
+          <div class="miko-blush l"></div>
+          <div class="miko-blush r"></div>
+          <div class="miko-mouth"></div>
+        </div>
+      </div>
+      <div class="miko-body">
+        <div class="haori" style="position:relative">
+          <div class="sleeve l"><div class="hand"></div></div>
+          <div class="sleeve r"><div class="hand"></div></div>
+        </div>
+        <div class="hakama"></div>
+      </div>
+    </div>
+
+    <!-- Sanpai Button -->
+    <button class="btn-sanpai" onclick="doGacha()">
+      <div class="btn-inner">
+        <div class="btn-text">参拝</div>
+        <div class="btn-sub">TAP TO PRAY</div>
+      </div>
+      <div class="btn-label">⛩ おみくじを引く ⛩</div>
+    </button>
+
+  </div><!-- /scene -->
+</div>
+
+<script>
+// ===== 108 OMIKUJI DATA =====
+const OMIKUJI = [
+  // SSR (大大吉) - 5件
+  { id:1, rarity:'ssr', fortune:'大大吉', stars:'★★★★★', advice:'天が微笑む。あなたの願いはすでに神に届いている。迷わず進め、光はその先にある。' },
+  { id:2, rarity:'ssr', fortune:'大大吉', stars:'★★★★★', advice:'千年に一度の吉兆。今すぐ動け。宇宙があなたの背中を押している。' },
+  { id:3, rarity:'ssr', fortune:'大大吉', stars:'★★★★★', advice:'龍が昇る。あなたの才能が世界を変える時が来た。信じよ、己の力を。' },
+  { id:4, rarity:'ssr', fortune:'大大吉', stars:'★★★★★', advice:'八百万の神が集い、あなたを祝福している。喜びを世界と分かち合え。' },
+  { id:5, rarity:'ssr', fortune:'大大吉', stars:'★★★★★', advice:'鳳凰が舞う。圧倒的な幸運がすでにあなたの手の中にある。享受せよ。' },
+  // SSR (大吉) - 10件
+  { id:6, rarity:'ssr', fortune:'大吉', stars:'★★★★★', advice:'大いなる吉。今夜の夢に神が訪れる。翌朝のひらめきを大切に。' },
+  { id:7, rarity:'ssr', fortune:'大吉', stars:'★★★★★', advice:'太陽が輝く日、あなたの努力が実を結ぶ。感謝の心を忘れずに。' },
+  { id:8, rarity:'ssr', fortune:'大吉', stars:'★★★★★', advice:'縁起最高。今始めることは必ず花開く。躊躇わず一歩を踏み出せ。' },
+  { id:9, rarity:'ssr', fortune:'大吉', stars:'★★★★★', advice:'神風が吹く。あなたの周りの人があなたを支える。感謝せよ。' },
+  { id:10, rarity:'ssr', fortune:'大吉', stars:'★★★★★', advice:'金運・恋愛運・仕事運すべて最高潮。今こそ大胆に行動せよ。' },
+  { id:11, rarity:'ssr', fortune:'大吉', stars:'★★★★★', advice:'富士の如く揺るぎない運気。どんな困難も今の自分には乗り越えられる。' },
+  { id:12, rarity:'ssr', fortune:'大吉', stars:'★★★★★', advice:'桜が舞う。新しい出会いがあなたの人生を豊かにする。心を開け。' },
+  { id:13, rarity:'ssr', fortune:'大吉', stars:'★★★★★', advice:'月が満ちる夜、あなたの才能が開花する。自分を信じよ。' },
+  { id:14, rarity:'ssr', fortune:'大吉', stars:'★★★★★', advice:'白鶴が舞い上がる。高い目標を持て。あなたならば必ず届く。' },
+  { id:15, rarity:'ssr', fortune:'大吉', stars:'★★★★★', advice:'神の加護あり。焦らず着実に。しかし今日だけは大胆に動いてよい。' },
+  { id:109, rarity:'ssr', fortune:'ゆー吉', stars:'★★★★★', advice:'にししゃーん！にししゃーん！！' },
+  { id:110, rarity:'ssr', fortune:'西吉', stars:'★★★★★', advice:'(西ﾟ∀ﾟ)ｱﾊﾊハハ八八ﾉヽﾉヽノヽノ＼/＼　今日も良い日だ' },
+  // SR (吉) - 20件
+  { id:16, rarity:'sr', fortune:'吉', stars:'★★★★☆', advice:'良い流れの中にいる。今の調子を維持すれば目標に近づく。' },
+  { id:17, rarity:'sr', fortune:'吉', stars:'★★★★☆', advice:'縁を大切に。友人からの一言があなたの運を開く鍵となる。' },
+  { id:18, rarity:'sr', fortune:'吉', stars:'★★★★☆', advice:'健康第一。体が資本。今日は少し早く眠ることで運気が上がる。' },
+  { id:19, rarity:'sr', fortune:'吉', stars:'★★★★☆', advice:'仕事に専念せよ。努力が周囲に認められ、チャンスが訪れる。' },
+  { id:20, rarity:'sr', fortune:'吉', stars:'★★★★☆', advice:'恋愛運上昇。好きな人への気持ちを素直に伝えると吉。' },
+  { id:21, rarity:'sr', fortune:'中吉', stars:'★★★★☆', advice:'焦らずゆっくり。亀のように着実に進む者が最後に笑う。' },
+  { id:22, rarity:'sr', fortune:'中吉', stars:'★★★★☆', advice:'今日出会う人は大切な縁の人。笑顔で接することを忘れずに。' },
+  { id:23, rarity:'sr', fortune:'中吉', stars:'★★★★☆', advice:'金銭的な吉。散財せず、大切に使えばさらに増える。' },
+  { id:24, rarity:'sr', fortune:'吉', stars:'★★★★☆', advice:'積み重ねてきた努力が報われる時が近い。もう少しだけ辛抱せよ。' },
+  { id:25, rarity:'sr', fortune:'吉', stars:'★★★★☆', advice:'朝の空気を吸い込め。新鮮な気持ちで始めると運気が変わる。' },
+  { id:26, rarity:'sr', fortune:'中吉', stars:'★★★★☆', advice:'人の話に耳を傾けよ。思わぬヒントが幸運への扉を開く。' },
+  { id:27, rarity:'sr', fortune:'吉', stars:'★★★★☆', advice:'笑顔は最強の御守り。笑えば笑うほど幸運が集まってくる。' },
+  { id:28, rarity:'sr', fortune:'中吉', stars:'★★★★☆', advice:'勉強・学習に最適な時期。学んだことはすぐに実になる。' },
+  { id:29, rarity:'sr', fortune:'吉', stars:'★★★★☆', advice:'旅に出ると吉。遠方に福あり。小さな冒険を楽しんでみよ。' },
+  { id:30, rarity:'sr', fortune:'中吉', stars:'★★★★☆', advice:'家族を大切に。家の中に幸運が潜んでいる。' },
+  { id:31, rarity:'sr', fortune:'吉', stars:'★★★★☆', advice:'今日は素直に甘えてよい。助けを求めると良い結果につながる。' },
+  { id:32, rarity:'sr', fortune:'吉', stars:'★★★★☆', advice:'創作活動に吉。あなたの表現が人の心を動かす。' },
+  { id:33, rarity:'sr', fortune:'中吉', stars:'★★★★☆', advice:'チームワークを大切に。一人ではなく、仲間と力を合わせよ。' },
+  { id:34, rarity:'sr', fortune:'吉', stars:'★★★★☆', advice:'清潔にすることで運気上昇。部屋の掃除を今日中にせよ。' },
+  { id:35, rarity:'sr', fortune:'中吉', stars:'★★★★☆', advice:'決断を先延ばしにするな。今日の決断が明日の幸運を呼ぶ。' },
+  // R (小吉/末吉) - 40件
+  { id:36, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'小さな幸せを見つける日。些細なことに感謝すると吉。' },
+  { id:37, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'今日はのんびりと過ごすのが吉。焦ると損する。' },
+  { id:38, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'美味しいものを食べると運気上昇。食は福なり。' },
+  { id:39, rarity:'r', fortune:'末吉', stars:'★★★☆☆', advice:'末だが吉。時間が経つにつれて良くなる。焦らず待て。' },
+  { id:40, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'水を飲むと吉。今日は水分をしっかりとることで頭が冴える。' },
+  { id:41, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'本を読むと吉。活字の中に答えが隠されている。' },
+  { id:42, rarity:'r', fortune:'末吉', stars:'★★★☆☆', advice:'音楽を聴いて心を整えよ。気分が上がれば運も上がる。' },
+  { id:43, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'今日は無理せず早退してもよい。体を休めることも勇気。' },
+  { id:44, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'ゆっくり歩くと思わぬ発見がある。急がば回れ。' },
+  { id:45, rarity:'r', fortune:'末吉', stars:'★★★☆☆', advice:'今日は守りに入るべき日。新しいことを始めるより今あることを守れ。' },
+  { id:46, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'友人に連絡してみよ。思わぬ喜びが待っている。' },
+  { id:47, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'空を見上げよ。雲の形があなたへのメッセージを持っている。' },
+  { id:48, rarity:'r', fortune:'末吉', stars:'★★★☆☆', advice:'今日は清算の日。未払いの感謝を届けると吉に変わる。' },
+  { id:49, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'植物に水をあげると運気が上がる。生命を育む心が福を呼ぶ。' },
+  { id:50, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'日記をつけると吉。書くことで思考が整理され運が開ける。' },
+  { id:51, rarity:'r', fortune:'末吉', stars:'★★★☆☆', advice:'頑固にならず柔軟に。今日は人の意見を素直に聞いてみよ。' },
+  { id:52, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'好きなことに時間を使うと吉。趣味の中に宝が眠っている。' },
+  { id:53, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'笑顔で挨拶。それだけで今日の運気は確実に上がる。' },
+  { id:54, rarity:'r', fortune:'末吉', stars:'★★★☆☆', advice:'今日は直感に従え。理屈より感覚が正しい日である。' },
+  { id:55, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'新しい道を開拓するのは明日でよい。今日は土台を固めよ。' },
+  { id:56, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'おやつを食べながら休憩すると午後の運気が上昇する。' },
+  { id:57, rarity:'r', fortune:'末吉', stars:'★★★☆☆', advice:'諦めかけていることにもう一度挑戦せよ。今は吉と出る。' },
+  { id:58, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'整理整頓が吉。物の場所が定まると心の場所も定まる。' },
+  { id:59, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'今日出会う動物はあなたの守護獣。大切にせよ。' },
+  { id:60, rarity:'r', fortune:'末吉', stars:'★★★☆☆', advice:'少し遠回りの道を選ぶと新しい発見がある。' },
+  { id:61, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'誰かに優しくすると、その善意が三倍になって返ってくる。' },
+  { id:62, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'今日は青い色の物が幸運を呼ぶ。意識して取り入れよ。' },
+  { id:63, rarity:'r', fortune:'末吉', stars:'★★★☆☆', advice:'失敗は成功の母。今日の失敗を恐れず行動せよ。' },
+  { id:64, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'月を見ながら願いを言葉にせよ。言霊が現実を引き寄せる。' },
+  { id:65, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'お茶を一杯飲んで落ち着いてから物事を判断せよ。' },
+  { id:66, rarity:'r', fortune:'末吉', stars:'★★★☆☆', advice:'夢に出てきた場所を調べてみよ。幸運のヒントが隠れている。' },
+  { id:67, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'今日は自分へのご褒美を買うとよい。ケチな日は運もケチになる。' },
+  { id:68, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'地道な作業が今日は一番の吉。コツコツが勝つコツ。' },
+  { id:69, rarity:'r', fortune:'末吉', stars:'★★★☆☆', advice:'新しい食べ物に挑戦すると吉。味覚が運を広げる。' },
+  { id:70, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'姿勢を正すだけで運気が変わる。背筋を伸ばして過ごせ。' },
+  { id:71, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'今日の空気を深く吸い込め。清々しい気持ちが福を引き寄せる。' },
+  { id:72, rarity:'r', fortune:'末吉', stars:'★★★☆☆', advice:'窓を開けて換気せよ。停滞した空気が出て行き、新鮮な運が入る。' },
+  { id:73, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'赤いものを身につけると魔除けになる。厄も今日は遠ざかる。' },
+  { id:74, rarity:'r', fortune:'小吉', stars:'★★★☆☆', advice:'川や海の近くに行くと運気がリセットされ、新鮮なスタートを切れる。' },
+  { id:75, rarity:'r', fortune:'末吉', stars:'★★★☆☆', advice:'今日見た虹は吉兆。その方向に向かって歩め。' },
+  // N (凶系・平) - 33件
+  { id:76, rarity:'n', fortune:'平', stars:'★★☆☆☆', advice:'今日は可も不可もなし。しかし平穏こそが最高の幸せとも言える。' },
+  { id:77, rarity:'n', fortune:'平', stars:'★★☆☆☆', advice:'無理に動くと疲れる日。静かに過ごすことが最善策。' },
+  { id:78, rarity:'n', fortune:'平', stars:'★★☆☆☆', advice:'凪の日。波風立てず穏やかに過ごせば明日の運が貯まる。' },
+  { id:79, rarity:'n', fortune:'末', stars:'★★☆☆☆', advice:'今は蕾の状態。焦らなくてよい。いずれ必ず花開く時が来る。' },
+  { id:80, rarity:'n', fortune:'平', stars:'★★☆☆☆', advice:'今日は自分と向き合う日。外に出るより内省に時間を使え。' },
+  { id:81, rarity:'n', fortune:'平', stars:'★★☆☆☆', advice:'平凡な日だからこそ、小さな喜びを探す訓練ができる。' },
+  { id:82, rarity:'n', fortune:'末', stars:'★★☆☆☆', advice:'今日はリセットの日。これまでのことをひとまず整理しておけ。' },
+  { id:83, rarity:'n', fortune:'平', stars:'★★☆☆☆', advice:'今日は準備に徹せよ。行動する日ではなく、備える日である。' },
+  { id:84, rarity:'n', fortune:'小凶', stars:'★★☆☆☆', advice:'少し気をつける日。慎重に、しかし悲観せず。明日は変わる。' },
+  { id:85, rarity:'n', fortune:'小凶', stars:'★★☆☆☆', advice:'口は災いの元。今日は発言に注意せよ。聞く方が吉と出る。' },
+  { id:86, rarity:'n', fortune:'小凶', stars:'★★☆☆☆', advice:'財布のひもを固くせよ。今日の散財は後悔につながる。' },
+  { id:87, rarity:'n', fortune:'平', stars:'★★☆☆☆', advice:'今日は約束を守ることだけに集中せよ。信頼が最大の資産。' },
+  { id:88, rarity:'n', fortune:'末', stars:'★★☆☆☆', advice:'今は低迷期。しかし低迷は上昇の前触れ。耐えることで力がつく。' },
+  { id:89, rarity:'n', fortune:'平', stars:'★★☆☆☆', advice:'今日は損得を考えない。純粋な心で動くと運が味方する。' },
+  { id:90, rarity:'n', fortune:'小凶', stars:'★★☆☆☆', advice:'急ぎの仕事は今日でなくてよい。明日に回す勇気も大切。' },
+  { id:91, rarity:'n', fortune:'平', stars:'★★☆☆☆', advice:'迷ったらやめよ。今日の直感は曇っている。明日改めて判断せよ。' },
+  { id:92, rarity:'n', fortune:'末', stars:'★★☆☆☆', advice:'今日は神社に参拝したことで厄が払われた。この後は好転する。' },
+  { id:93, rarity:'n', fortune:'小凶', stars:'★★☆☆☆', advice:'体に疲れが溜まっているサイン。今日は無理しないことが吉。' },
+  { id:94, rarity:'n', fortune:'平', stars:'★★☆☆☆', advice:'忘れ物に注意。玄関で一呼吸置いてから出発せよ。' },
+  { id:95, rarity:'n', fortune:'末', stars:'★★☆☆☆', advice:'今日は目立たず地味に過ごすと安全。縁の下の力持ちとなれ。' },
+  { id:96, rarity:'n', fortune:'小凶', stars:'★★☆☆☆', advice:'人に頼りすぎず、自分の力を信じよ。助けを求めるより自力で解決せよ。' },
+  { id:97, rarity:'n', fortune:'平', stars:'★★☆☆☆', advice:'今日の鏡に映る自分をしっかり見よ。外見を整えると心も整う。' },
+  { id:98, rarity:'n', fortune:'凶', stars:'★☆☆☆☆', advice:'凶とはいえ、神がくれた学びの日。逆境を笑顔で乗り越えよ。' },
+  { id:99, rarity:'n', fortune:'凶', stars:'★☆☆☆☆', advice:'今日は軽率な行動を慎め。後で笑い話にできるくらい穏やかに過ごせ。' },
+  { id:100, rarity:'n', fortune:'凶', stars:'★☆☆☆☆', advice:'凶の日は厄払いの日。神様が余分な不幸を今日に集めてくれている。明日は晴れる。' },
+  { id:101, rarity:'n', fortune:'小凶', stars:'★★☆☆☆', advice:'今日は新しいことを始めるな。今あるものを丁寧に扱え。' },
+  { id:102, rarity:'n', fortune:'末', stars:'★★☆☆☆', advice:'水の近くに行くと凶を吉に変えられる。川や水場を訪れよ。' },
+  { id:103, rarity:'n', fortune:'平', stars:'★★☆☆☆', advice:'今日は素直に「ごめんなさい」と言える日を目指せ。謝罪が運を開く。' },
+  { id:104, rarity:'n', fortune:'小凶', stars:'★★☆☆☆', advice:'今日は一人でいる時間が必要。孤独を恐れず、内なる声に耳を傾けよ。' },
+  { id:105, rarity:'n', fortune:'平', stars:'★★☆☆☆', advice:'今日はお世話になった人に感謝の気持ちを伝えよ。それが最大の開運法。' },
+  { id:106, rarity:'n', fortune:'末', stars:'★★☆☆☆', advice:'今日は何かを手放す日。執着を捨てることで新しい運が入ってくる。' },
+  { id:107, rarity:'n', fortune:'小凶', stars:'★★☆☆☆', advice:'今日は細かいことに目くじらを立てるな。大局を見て、大らかに過ごせ。' },
+  { id:108, rarity:'n', fortune:'大凶', stars:'★☆☆☆☆', advice:'大凶を引いたあなたは強運の持ち主！悪い運をすべて使い切った証。明日から怒涛の幸運が押し寄せる！' },
+];
+
+// Rarity weights: SSR 5%, SR 20%, R 45%, N 30%
+const WEIGHTS = { ssr: 5, sr: 20, r: 45, n: 30 };
+
+let prayCount = 0;
+let history = [];
+const historyMax = 15;
+const collectedIds = new Set();
+const TOTAL_KINDS = 108;
+
+function updateCollection(id, isNew) {
+  const count = collectedIds.size;
+  const pct = (count / TOTAL_KINDS) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').innerHTML = `${count} <span>/ ${TOTAL_KINDS}種</span>`;
+
+  const wrap = document.getElementById('new-badge-wrap');
+  wrap.innerHTML = '';
+  if (isNew) {
+    const badge = document.createElement('div');
+    badge.className = 'new-badge';
+    badge.textContent = 'NEW！';
+    wrap.appendChild(badge);
+    setTimeout(()=>{ badge.style.opacity='0'; badge.style.transition='opacity .5s'; }, 2500);
+  }
+}
+
+// SPEECHES
+const speechesLeft = ['お祓え！','お祓え！','お祓え！','お祓え！'];
+const speechesRight = ['西神社！','西神社！','西神社！','西神社！'];
+const speechesAfterSSR = ['おめでとう〜！✨','すごい！！SSRです！','天下の大吉〜！！'];
+const speechesAfterBad = ['ご、元気出して…','明日はきっと大丈夫！','凶も神様の贈り物！'];
+
+let speechTimers = [];
+
+function updateSpeeches(type) {
+  clearTimeout(speechTimers[0]); clearTimeout(speechTimers[1]);
+  if (type === 'ssr') {
+    document.getElementById('speech-left').textContent = speechesAfterSSR[Math.floor(Math.random()*speechesAfterSSR.length)];
+    document.getElementById('speech-right').textContent = '✨大大吉キター！✨';
+  } else if (type === 'bad') {
+    document.getElementById('speech-left').textContent = speechesAfterBad[Math.floor(Math.random()*speechesAfterBad.length)];
+    document.getElementById('speech-right').textContent = '次は良いのが出るよ！';
+  } else {
+    document.getElementById('speech-left').textContent = speechesLeft[Math.floor(Math.random()*speechesLeft.length)];
+    document.getElementById('speech-right').textContent = speechesRight[Math.floor(Math.random()*speechesRight.length)];
+  }
+  speechTimers[0] = setTimeout(()=>{
+    document.getElementById('speech-left').textContent = speechesLeft[0];
+    document.getElementById('speech-right').textContent = speechesRight[0];
+  }, 5000);
+}
+
+function pickOmikuji() {
+  const total = Object.values(WEIGHTS).reduce((a,b)=>a+b,0);
+  let rand = Math.random() * total;
+  let rarity;
+  for (const [r, w] of Object.entries(WEIGHTS)) {
+    rand -= w;
+    if (rand <= 0) { rarity = r; break; }
+  }
+  const pool = OMIKUJI.filter(o => o.rarity === rarity);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function spawnParticles() {
+  const colors = ['#ffd700','#ff6b6b','#ff69b4','#ffffff','#d4a017','#ff4500'];
+  for (let i = 0; i < 60; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 12 + 4;
+    const angle = Math.random() * Math.PI * 2;
+    const dist = Math.random() * 300 + 100;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      left:50%; top:50%;
+      --tx:${Math.cos(angle)*dist}px;
+      --ty:${Math.sin(angle)*dist}px;
+      --dur:${Math.random()*0.8+0.6}s;
+    `;
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(), 1500);
+  }
+}
+
+const kanjiSequence = ['御','籤','運','福','吉','天','縁','神','幸','願'];
+let kanjiIdx = 0;
+let kanjiInterval;
+
+function doGacha() {
+  prayCount++;
+
+  const overlay = document.getElementById('gacha-overlay');
+  overlay.style.background = 'rgba(0,0,0,0)';
+  overlay.classList.add('active');
+
+  // Animate background
+  setTimeout(()=>{ overlay.style.transition='background .4s'; overlay.style.background='rgba(0,0,0,.85)'; }, 10);
+
+  // Spinning kanji
+  kanjiIdx = 0;
+  kanjiInterval = setInterval(()=>{
+    document.getElementById('roulette-kanji').textContent = kanjiSequence[kanjiIdx % kanjiSequence.length];
+    kanjiIdx++;
+  }, 80);
+
+  // Flash burst
+  const flash = document.getElementById('flash');
+  setTimeout(()=>{
+    flash.style.opacity = '1';
+    setTimeout(()=>{ flash.style.transition='opacity .3s'; flash.style.opacity='0'; }, 120);
+  }, 600);
+
+  // Particles mid-spin
+  setTimeout(spawnParticles, 700);
+
+  // Pick result
+  const result = pickOmikuji();
+
+  // Show result after spin
+  setTimeout(()=>{
+    clearInterval(kanjiInterval);
+    overlay.classList.remove('active');
+    overlay.style.background = 'rgba(0,0,0,0)';
+    showResult(result);
+  }, 2000);
+}
+
+function showResult(r) {
+  // Set rarity style
+  const rarityEl = document.getElementById('result-rarity');
+  rarityEl.className = 'rarity-banner rarity-' + r.rarity;
+  const rarityLabels = { ssr: '✦ SSR ✦', sr: '◆ SR ◆', r: '◇ R ◇', n: 'N' };
+  rarityEl.textContent = rarityLabels[r.rarity];
+
+  document.getElementById('result-fortune').textContent = r.fortune;
+  document.getElementById('result-fortune').className = 'omikuji-result ' + (r.rarity === 'ssr' ? 'best' : r.rarity === 'sr' ? 'great' : r.rarity === 'r' ? 'good' : 'bad');
+  document.getElementById('result-stars').textContent = r.stars;
+  document.getElementById('result-advice').textContent = r.advice;
+  document.getElementById('result-id').textContent = `No.${String(r.id).padStart(3,'0')} / 110`;
+
+  document.getElementById('result-wrap').classList.add('show');
+
+  // Track collection (only ids 1-108)
+  const isNew = r.id <= 108 && !collectedIds.has(r.id);
+  if (r.id <= 108) collectedIds.add(r.id);
+  updateCollection(r.id, isNew);
+
+  // Update miko speech
+  if (r.rarity === 'ssr') updateSpeeches('ssr');
+  else if (r.fortune.includes('凶')) updateSpeeches('bad');
+  else updateSpeeches('normal');
+
+  // Add to history
+  history.unshift(r.rarity);
+  if (history.length > historyMax) history.pop();
+  updateHistory();
+
+  // SSR extra particles
+  if (r.rarity === 'ssr') {
+    setTimeout(spawnParticles, 300);
+    setTimeout(spawnParticles, 600);
+  }
+}
+
+function closeResult() {
+  document.getElementById('result-wrap').classList.remove('show');
+}
+
+function updateHistory() {
+  const bar = document.getElementById('history-bar');
+  bar.innerHTML = history.map(r=>`<div class="hist-dot ${r}" title="${r.toUpperCase()}"></div>`).join('');
+}
+
+// ===== INIT: Stars =====
+function initStars() {
+  const container = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 3 + 1;
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%; top:${Math.random()*60}%;
+      --d:${(Math.random()*3+2).toFixed(1)}s;
+      --dl:${(Math.random()*3).toFixed(1)}s;
+    `;
+    container.appendChild(s);
+  }
+}
+
+// ===== INIT: Petals =====
+function initPetals() {
+  const container = document.getElementById('petals');
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const drift = (Math.random() - 0.5) * 100;
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      --dur:${(Math.random()*8+6).toFixed(1)}s;
+      --dl:-${(Math.random()*8).toFixed(1)}s;
+      --drift:${drift}px;
+    `;
+    container.appendChild(p);
+  }
+}
+
+initStars();
+initPetals();
+</script>
+</body>
+</html>
